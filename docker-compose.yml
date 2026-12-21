@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  # Frontend - React Vite app
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://backend:4000/api
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+  # Backend - Node.js Express API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongo:27017/pto_manager
+      - JWT_SECRET=change-this-in-production
+      - JWT_EXPIRES_IN=24h
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    restart: unless-stopped
+
+  # MongoDB Database
+  mongo:
+    image: mongo:6.0
+    container_name: pto-mongo
+    restart: unless-stopped
+    ports:
+      - "27018:27017"  # Internal only, not exposed publicly
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    volumes:
+      - mongo_data:/data/db
+      - mongo_config:/data/config
+    command: mongod --auth --bind_ip=127.0.0.1
+
+  # NGINX Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: pto-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+      - frontend
+
+  # MongoDB Backup Service
+  backup:
+    image: mongo:6.0
+    container_name: pto-backup
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+      - ./backups:/backups
+    environment:
+      - MONGO_URI=mongodb://admin:password@mongo:27017/pto_manager
+    command: >
+      sh -c "until mongosh ${MONGO_URI} --eval 'db.adminCommand(\"ping\")'; do echo waiting for mongo; sleep 2; done &&
+      mongosh ${MONGO_URI} --eval '
+      db.adminCommand({copydb: 1, fromDatabase: \"pto_manager\", toDatabase: \"pto_manager_backup_\" + new Date().getTime()});
+      ' && tar -czf /backups/pto_manager_$(date +%Y%m%d_%H%M%S).tar.gz -C /data/db ."
