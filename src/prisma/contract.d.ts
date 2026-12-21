@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'06795d748b58aebf194d0ad9e8ecdda5e669269ab2a771e13b483ae19ebb2f43'>;
+  StorageHashBase<'4a3830b5250b6fd2f268ca5383b64a8ff0c8e1514b2bf05c403139c2ffa7b84f'>;
 export type ExecutionHash =
-  ExecutionHashBase<'ee2b81e1708811ae250968a1e2a6890aeedd40fdb6f51c36805e145a4230d7d5'>;
+  ExecutionHashBase<'6cce3513cdfc56db6518c6f8849c513c876523b1e0cc565b67e050848d785818'>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -293,24 +293,8 @@ type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 type FieldTypeOverrides = {
   readonly public: {
     readonly models: {
-      readonly LeaveRequest: {
-        readonly status: {
-          readonly output: 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
-          readonly input: 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
-        };
-      };
-      readonly LeaveTransaction: {
-        readonly kind: {
-          readonly output: 'Allocation' | 'Adjustment' | 'LeaveDebit' | 'LeaveCredit';
-          readonly input: 'Allocation' | 'Adjustment' | 'LeaveDebit' | 'LeaveCredit';
-        };
-      };
-      readonly User: {
-        readonly authProvider: {
-          readonly output: 'Credentials' | 'Google';
-          readonly input: 'Credentials' | 'Google';
-        };
-        readonly userType: {
+      readonly OrganizationMember: {
+        readonly role: {
           readonly output: 'Admin' | 'Manager' | 'Employee';
           readonly input: 'Admin' | 'Manager' | 'Employee';
         };
@@ -336,24 +320,8 @@ export type FieldInputTypes = FieldTypesFromDomain<
 >;
 type ColumnTypeOverrides = {
   readonly public: {
-    readonly LeaveRequest: {
-      readonly status: {
-        readonly output: 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
-        readonly input: 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
-      };
-    };
-    readonly LeaveTransaction: {
-      readonly kind: {
-        readonly output: 'Allocation' | 'Adjustment' | 'LeaveDebit' | 'LeaveCredit';
-        readonly input: 'Allocation' | 'Adjustment' | 'LeaveDebit' | 'LeaveCredit';
-      };
-    };
-    readonly User: {
-      readonly authProvider: {
-        readonly output: 'Credentials' | 'Google';
-        readonly input: 'Credentials' | 'Google';
-      };
-      readonly userType: {
+    readonly OrganizationMember: {
+      readonly role: {
         readonly output: 'Admin' | 'Manager' | 'Employee';
         readonly input: 'Admin' | 'Manager' | 'Employee';
       };
@@ -376,58 +344,6 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
-  export type public_Holiday = {
-    createdAt: FieldOutputTypes['public']['Holiday']['createdAt'];
-    date: FieldOutputTypes['public']['Holiday']['date'];
-    id: FieldOutputTypes['public']['Holiday']['id'];
-    name: FieldOutputTypes['public']['Holiday']['name'];
-    region: FieldOutputTypes['public']['Holiday']['region'];
-    readonly [RelationKeys]?: never;
-  };
-  export type public_LeaveRequest = {
-    approverComment: FieldOutputTypes['public']['LeaveRequest']['approverComment'];
-    approverId: FieldOutputTypes['public']['LeaveRequest']['approverId'];
-    createdAt: FieldOutputTypes['public']['LeaveRequest']['createdAt'];
-    days: FieldOutputTypes['public']['LeaveRequest']['days'];
-    decidedAt: FieldOutputTypes['public']['LeaveRequest']['decidedAt'];
-    employeeId: FieldOutputTypes['public']['LeaveRequest']['employeeId'];
-    endDate: FieldOutputTypes['public']['LeaveRequest']['endDate'];
-    googleEventId: FieldOutputTypes['public']['LeaveRequest']['googleEventId'];
-    id: FieldOutputTypes['public']['LeaveRequest']['id'];
-    leaveTypeId: FieldOutputTypes['public']['LeaveRequest']['leaveTypeId'];
-    reason: FieldOutputTypes['public']['LeaveRequest']['reason'];
-    startDate: FieldOutputTypes['public']['LeaveRequest']['startDate'];
-    status: FieldOutputTypes['public']['LeaveRequest']['status'];
-    updatedAt: FieldOutputTypes['public']['LeaveRequest']['updatedAt'];
-    approver: public_User | null;
-    employee: public_User;
-    leaveType: public_LeaveType;
-    readonly [RelationKeys]?: 'approver' | 'employee' | 'leaveType';
-  };
-  export type public_LeaveTransaction = {
-    createdAt: FieldOutputTypes['public']['LeaveTransaction']['createdAt'];
-    days: FieldOutputTypes['public']['LeaveTransaction']['days'];
-    employeeId: FieldOutputTypes['public']['LeaveTransaction']['employeeId'];
-    id: FieldOutputTypes['public']['LeaveTransaction']['id'];
-    kind: FieldOutputTypes['public']['LeaveTransaction']['kind'];
-    leaveTypeId: FieldOutputTypes['public']['LeaveTransaction']['leaveTypeId'];
-    note: FieldOutputTypes['public']['LeaveTransaction']['note'];
-    requestId: FieldOutputTypes['public']['LeaveTransaction']['requestId'];
-    employee: public_User;
-    leaveType: public_LeaveType;
-    readonly [RelationKeys]?: 'employee' | 'leaveType';
-  };
-  export type public_LeaveType = {
-    active: FieldOutputTypes['public']['LeaveType']['active'];
-    code: FieldOutputTypes['public']['LeaveType']['code'];
-    description: FieldOutputTypes['public']['LeaveType']['description'];
-    id: FieldOutputTypes['public']['LeaveType']['id'];
-    name: FieldOutputTypes['public']['LeaveType']['name'];
-    paid: FieldOutputTypes['public']['LeaveType']['paid'];
-    requests: public_LeaveRequest[];
-    transactions: public_LeaveTransaction[];
-    readonly [RelationKeys]?: 'requests' | 'transactions';
-  };
   export type public_Organization = {
     active: FieldOutputTypes['public']['Organization']['active'];
     createdAt: FieldOutputTypes['public']['Organization']['createdAt'];
@@ -440,42 +356,32 @@ export namespace Models {
   };
   export type public_OrganizationMember = {
     createdAt: FieldOutputTypes['public']['OrganizationMember']['createdAt'];
+    managerUserId: FieldOutputTypes['public']['OrganizationMember']['managerUserId'];
     organizationId: FieldOutputTypes['public']['OrganizationMember']['organizationId'];
+    role: FieldOutputTypes['public']['OrganizationMember']['role'];
     userId: FieldOutputTypes['public']['OrganizationMember']['userId'];
+    manager: public_OrganizationMember | null;
     organization: public_Organization;
+    reports: public_OrganizationMember[];
     user: public_User;
-    readonly [RelationKeys]?: 'organization' | 'user';
+    readonly [RelationKeys]?: 'manager' | 'organization' | 'reports' | 'user';
   };
   export type public_User = {
     active: FieldOutputTypes['public']['User']['active'];
-    authProvider: FieldOutputTypes['public']['User']['authProvider'];
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     email: FieldOutputTypes['public']['User']['email'];
     id: FieldOutputTypes['public']['User']['id'];
     image: FieldOutputTypes['public']['User']['image'];
-    managerId: FieldOutputTypes['public']['User']['managerId'];
     name: FieldOutputTypes['public']['User']['name'];
-    password: FieldOutputTypes['public']['User']['password'];
     updatedAt: FieldOutputTypes['public']['User']['updatedAt'];
-    userType: FieldOutputTypes['public']['User']['userType'];
     verified: FieldOutputTypes['public']['User']['verified'];
-    approvals: public_LeaveRequest[];
-    manager: public_User | null;
     organizations: public_OrganizationMember[];
-    reports: public_User[];
-    requests: public_LeaveRequest[];
-    transactions: public_LeaveTransaction[];
-    readonly [RelationKeys]?:
-      'approvals' | 'manager' | 'organizations' | 'reports' | 'requests' | 'transactions';
+    readonly [RelationKeys]?: 'organizations';
   };
 }
 
 export declare const models: {
   public: {
-    Holiday: Models.public_Holiday;
-    LeaveRequest: Models.public_LeaveRequest;
-    LeaveTransaction: Models.public_LeaveTransaction;
-    LeaveType: Models.public_LeaveType;
     Organization: Models.public_Organization;
     OrganizationMember: Models.public_OrganizationMember;
     User: Models.public_User;
@@ -500,387 +406,6 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly Holiday: {
-              columns: {
-                readonly createdAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly nullable: false;
-                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
-                  readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly date: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly nullable: false;
-                  readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly id: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly name: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly region: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
-              };
-              primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['name', 'date'] }];
-              indexes: readonly [
-                {
-                  readonly name: 'Holiday_date_idx_b4ca319c';
-                  readonly prefix: 'Holiday_date_idx';
-                  readonly columns: readonly ['date'];
-                  readonly unique: false;
-                },
-              ];
-              foreignKeys: readonly [];
-            };
-            readonly LeaveRequest: {
-              columns: {
-                readonly approverComment: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
-                readonly approverId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
-                readonly createdAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly nullable: false;
-                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
-                  readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly days: {
-                  readonly dataType: 'pg/float8';
-                  readonly codecId: 'pg/float8@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly decidedAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly nullable: true;
-                  readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly employeeId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly endDate: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly nullable: false;
-                  readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly googleEventId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
-                readonly id: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly leaveTypeId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly reason: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly startDate: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly nullable: false;
-                  readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly status: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/text@1', 'Pending'>;
-                  };
-                  readonly many: false;
-                };
-                readonly updatedAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly nullable: false;
-                  readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-              };
-              primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
-              indexes: readonly [
-                {
-                  readonly name: 'LeaveRequest_approverId_idx_a4f46e61';
-                  readonly prefix: 'LeaveRequest_approverId_idx';
-                  readonly columns: readonly ['approverId'];
-                  readonly unique: false;
-                },
-                {
-                  readonly name: 'LeaveRequest_approverId_status_idx_ea3b12ee';
-                  readonly prefix: 'LeaveRequest_approverId_status_idx';
-                  readonly columns: readonly ['approverId', 'status'];
-                  readonly unique: false;
-                },
-                {
-                  readonly name: 'LeaveRequest_employeeId_idx_087dd4a6';
-                  readonly prefix: 'LeaveRequest_employeeId_idx';
-                  readonly columns: readonly ['employeeId'];
-                  readonly unique: false;
-                },
-                {
-                  readonly name: 'LeaveRequest_employeeId_status_idx_e746ea39';
-                  readonly prefix: 'LeaveRequest_employeeId_status_idx';
-                  readonly columns: readonly ['employeeId', 'status'];
-                  readonly unique: false;
-                },
-                {
-                  readonly name: 'LeaveRequest_leaveTypeId_idx_810d88f1';
-                  readonly prefix: 'LeaveRequest_leaveTypeId_idx';
-                  readonly columns: readonly ['leaveTypeId'];
-                  readonly unique: false;
-                },
-              ];
-              foreignKeys: readonly [
-                {
-                  readonly source: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'LeaveRequest';
-                    readonly columns: readonly ['approverId'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-                {
-                  readonly source: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'LeaveRequest';
-                    readonly columns: readonly ['employeeId'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-                {
-                  readonly source: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'LeaveRequest';
-                    readonly columns: readonly ['leaveTypeId'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'LeaveType';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-              ];
-            };
-            readonly LeaveTransaction: {
-              columns: {
-                readonly createdAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly nullable: false;
-                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
-                  readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly days: {
-                  readonly dataType: 'pg/float8';
-                  readonly codecId: 'pg/float8@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly employeeId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly id: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly kind: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly leaveTypeId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly note: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
-                readonly requestId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
-              };
-              primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
-              indexes: readonly [
-                {
-                  readonly name: 'LeaveTransaction_employeeId_idx_087dd4a6';
-                  readonly prefix: 'LeaveTransaction_employeeId_idx';
-                  readonly columns: readonly ['employeeId'];
-                  readonly unique: false;
-                },
-                {
-                  readonly name: 'LeaveTransaction_employeeId_leaveTypeId_createdAt_idx_eed0bdf3';
-                  readonly prefix: 'LeaveTransaction_employeeId_leaveTypeId_createdAt_idx';
-                  readonly columns: readonly ['employeeId', 'leaveTypeId', 'createdAt'];
-                  readonly unique: false;
-                },
-                {
-                  readonly name: 'LeaveTransaction_leaveTypeId_idx_810d88f1';
-                  readonly prefix: 'LeaveTransaction_leaveTypeId_idx';
-                  readonly columns: readonly ['leaveTypeId'];
-                  readonly unique: false;
-                },
-                {
-                  readonly name: 'LeaveTransaction_requestId_idx_fd667f92';
-                  readonly prefix: 'LeaveTransaction_requestId_idx';
-                  readonly columns: readonly ['requestId'];
-                  readonly unique: false;
-                },
-              ];
-              foreignKeys: readonly [
-                {
-                  readonly source: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'LeaveTransaction';
-                    readonly columns: readonly ['employeeId'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-                {
-                  readonly source: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'LeaveTransaction';
-                    readonly columns: readonly ['leaveTypeId'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'LeaveType';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-              ];
-            };
-            readonly LeaveType: {
-              columns: {
-                readonly active: {
-                  readonly dataType: 'pg/bool';
-                  readonly codecId: 'pg/bool@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
-                  };
-                  readonly many: false;
-                };
-                readonly code: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly description: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
-                readonly id: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly name: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly paid: {
-                  readonly dataType: 'pg/bool';
-                  readonly codecId: 'pg/bool@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/bool@1', true>;
-                  };
-                  readonly many: false;
-                };
-              };
-              primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [
-                { readonly columns: readonly ['code'] },
-                { readonly columns: readonly ['name'] },
-              ];
-              indexes: readonly [];
-              foreignKeys: readonly [];
-            };
             readonly Organization: {
               columns: {
                 readonly active: {
@@ -942,10 +467,26 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
+                readonly managerUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly organizationId: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly role: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'Employee'>;
+                  };
                   readonly many: false;
                 };
                 readonly userId: {
@@ -962,6 +503,12 @@ type ContractBase = Omit<
                   readonly name: 'OrganizationMember_organizationId_idx_2e17ef41';
                   readonly prefix: 'OrganizationMember_organizationId_idx';
                   readonly columns: readonly ['organizationId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'OrganizationMember_organizationId_managerUserId_idx_283dadcc';
+                  readonly prefix: 'OrganizationMember_organizationId_managerUserId_idx';
+                  readonly columns: readonly ['organizationId', 'managerUserId'];
                   readonly unique: false;
                 },
                 {
@@ -982,6 +529,18 @@ type ContractBase = Omit<
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'Organization';
                     readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'OrganizationMember';
+                    readonly columns: readonly ['organizationId', 'managerUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'OrganizationMember';
+                    readonly columns: readonly ['organizationId', 'userId'];
                   };
                 },
                 {
@@ -1010,12 +569,6 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
-                readonly authProvider: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -1042,22 +595,10 @@ type ContractBase = Omit<
                   readonly nullable: true;
                   readonly many: false;
                 };
-                readonly managerId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
                 readonly name: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly password: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly updatedAt: {
@@ -1065,16 +606,6 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
                   readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly userType: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/text@1', 'Employee'>;
-                  };
                   readonly many: false;
                 };
                 readonly verified: {
@@ -1090,46 +621,22 @@ type ContractBase = Omit<
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [{ readonly columns: readonly ['email'] }];
-              indexes: readonly [
-                {
-                  readonly name: 'User_managerId_idx_f8369ba6';
-                  readonly prefix: 'User_managerId_idx';
-                  readonly columns: readonly ['managerId'];
-                  readonly unique: false;
-                },
-              ];
-              foreignKeys: readonly [
-                {
-                  readonly source: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
-                    readonly columns: readonly ['managerId'];
-                  };
-                  readonly target: {
-                    readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'User';
-                    readonly columns: readonly ['id'];
-                  };
-                },
-              ];
+              indexes: readonly [];
+              foreignKeys: readonly [];
             };
           };
           readonly valueSet: {
-            readonly AuthProvider: {
-              readonly kind: 'valueSet';
-              readonly values: readonly ['Credentials', 'Google'];
-            };
             readonly LeaveRequestStatus: {
               readonly kind: 'valueSet';
               readonly values: readonly ['Pending', 'Approved', 'Rejected', 'Cancelled'];
             };
+            readonly MemberRole: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['Admin', 'Manager', 'Employee'];
+            };
             readonly TransactionKind: {
               readonly kind: 'valueSet';
               readonly values: readonly ['Allocation', 'Adjustment', 'LeaveDebit', 'LeaveCredit'];
-            };
-            readonly UserType: {
-              readonly kind: 'valueSet';
-              readonly values: readonly ['Admin', 'Manager', 'Employee'];
             };
           };
         };
@@ -1142,16 +649,6 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly Holiday: { readonly namespace: 'public' & NamespaceId; readonly model: 'Holiday' };
-    readonly LeaveRequest: {
-      readonly namespace: 'public' & NamespaceId;
-      readonly model: 'LeaveRequest';
-    };
-    readonly LeaveTransaction: {
-      readonly namespace: 'public' & NamespaceId;
-      readonly model: 'LeaveTransaction';
-    };
-    readonly LeaveType: { readonly namespace: 'public' & NamespaceId; readonly model: 'LeaveType' };
     readonly Organization: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'Organization';
@@ -1166,323 +663,6 @@ type ContractBase = Omit<
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly Holiday: {
-            readonly fields: {
-              readonly createdAt: {
-                readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
-              };
-              readonly date: {
-                readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
-              };
-              readonly id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly name: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly region: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-            };
-            readonly relations: Record<string, never>;
-            readonly storage: {
-              readonly table: 'Holiday';
-              readonly namespaceId: 'public';
-              readonly fields: {
-                readonly createdAt: { readonly column: 'createdAt' };
-                readonly date: { readonly column: 'date' };
-                readonly id: { readonly column: 'id' };
-                readonly name: { readonly column: 'name' };
-                readonly region: { readonly column: 'region' };
-              };
-            };
-          };
-          readonly LeaveRequest: {
-            readonly fields: {
-              readonly approverComment: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly approverId: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly createdAt: {
-                readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
-              };
-              readonly days: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
-              };
-              readonly decidedAt: {
-                readonly nullable: true;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
-              };
-              readonly employeeId: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly endDate: {
-                readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
-              };
-              readonly googleEventId: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly leaveTypeId: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly reason: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly startDate: {
-                readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
-              };
-              readonly status: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly updatedAt: {
-                readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
-              };
-            };
-            readonly relations: {
-              readonly approver: {
-                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
-                readonly cardinality: 'N:1';
-                readonly nullable: true;
-                readonly on: {
-                  readonly localFields: readonly ['approverId'];
-                  readonly targetFields: readonly ['id'];
-                };
-              };
-              readonly employee: {
-                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
-                readonly cardinality: 'N:1';
-                readonly nullable: false;
-                readonly on: {
-                  readonly localFields: readonly ['employeeId'];
-                  readonly targetFields: readonly ['id'];
-                };
-              };
-              readonly leaveType: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'LeaveType';
-                };
-                readonly cardinality: 'N:1';
-                readonly nullable: false;
-                readonly on: {
-                  readonly localFields: readonly ['leaveTypeId'];
-                  readonly targetFields: readonly ['id'];
-                };
-              };
-            };
-            readonly storage: {
-              readonly table: 'LeaveRequest';
-              readonly namespaceId: 'public';
-              readonly fields: {
-                readonly approverComment: { readonly column: 'approverComment' };
-                readonly approverId: { readonly column: 'approverId' };
-                readonly createdAt: { readonly column: 'createdAt' };
-                readonly days: { readonly column: 'days' };
-                readonly decidedAt: { readonly column: 'decidedAt' };
-                readonly employeeId: { readonly column: 'employeeId' };
-                readonly endDate: { readonly column: 'endDate' };
-                readonly googleEventId: { readonly column: 'googleEventId' };
-                readonly id: { readonly column: 'id' };
-                readonly leaveTypeId: { readonly column: 'leaveTypeId' };
-                readonly reason: { readonly column: 'reason' };
-                readonly startDate: { readonly column: 'startDate' };
-                readonly status: { readonly column: 'status' };
-                readonly updatedAt: { readonly column: 'updatedAt' };
-              };
-            };
-          };
-          readonly LeaveTransaction: {
-            readonly fields: {
-              readonly createdAt: {
-                readonly nullable: false;
-                readonly type: {
-                  readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-date@1';
-                  readonly typeParams: { readonly precision: 3 };
-                };
-              };
-              readonly days: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
-              };
-              readonly employeeId: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly kind: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly leaveTypeId: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly note: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly requestId: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-            };
-            readonly relations: {
-              readonly employee: {
-                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
-                readonly cardinality: 'N:1';
-                readonly nullable: false;
-                readonly on: {
-                  readonly localFields: readonly ['employeeId'];
-                  readonly targetFields: readonly ['id'];
-                };
-              };
-              readonly leaveType: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'LeaveType';
-                };
-                readonly cardinality: 'N:1';
-                readonly nullable: false;
-                readonly on: {
-                  readonly localFields: readonly ['leaveTypeId'];
-                  readonly targetFields: readonly ['id'];
-                };
-              };
-            };
-            readonly storage: {
-              readonly table: 'LeaveTransaction';
-              readonly namespaceId: 'public';
-              readonly fields: {
-                readonly createdAt: { readonly column: 'createdAt' };
-                readonly days: { readonly column: 'days' };
-                readonly employeeId: { readonly column: 'employeeId' };
-                readonly id: { readonly column: 'id' };
-                readonly kind: { readonly column: 'kind' };
-                readonly leaveTypeId: { readonly column: 'leaveTypeId' };
-                readonly note: { readonly column: 'note' };
-                readonly requestId: { readonly column: 'requestId' };
-              };
-            };
-          };
-          readonly LeaveType: {
-            readonly fields: {
-              readonly active: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
-              };
-              readonly code: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly description: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly id: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly name: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly paid: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
-              };
-            };
-            readonly relations: {
-              readonly requests: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'LeaveRequest';
-                };
-                readonly cardinality: '1:N';
-                readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['leaveTypeId'];
-                };
-              };
-              readonly transactions: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'LeaveTransaction';
-                };
-                readonly cardinality: '1:N';
-                readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['leaveTypeId'];
-                };
-              };
-            };
-            readonly storage: {
-              readonly table: 'LeaveType';
-              readonly namespaceId: 'public';
-              readonly fields: {
-                readonly active: { readonly column: 'active' };
-                readonly code: { readonly column: 'code' };
-                readonly description: { readonly column: 'description' };
-                readonly id: { readonly column: 'id' };
-                readonly name: { readonly column: 'name' };
-                readonly paid: { readonly column: 'paid' };
-              };
-            };
-          };
           readonly Organization: {
             readonly fields: {
               readonly active: {
@@ -1554,7 +734,15 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
+              readonly managerUserId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly organizationId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly role: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -1564,6 +752,18 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly manager: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'OrganizationMember';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['organizationId', 'managerUserId'];
+                  readonly targetFields: readonly ['organizationId', 'userId'];
+                };
+              };
               readonly organization: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1574,6 +774,17 @@ type ContractBase = Omit<
                 readonly on: {
                   readonly localFields: readonly ['organizationId'];
                   readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly reports: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'OrganizationMember';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['organizationId', 'userId'];
+                  readonly targetFields: readonly ['organizationId', 'managerUserId'];
                 };
               };
               readonly user: {
@@ -1591,7 +802,9 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
+                readonly managerUserId: { readonly column: 'managerUserId' };
                 readonly organizationId: { readonly column: 'organizationId' };
+                readonly role: { readonly column: 'role' };
                 readonly userId: { readonly column: 'userId' };
               };
             };
@@ -1601,10 +814,6 @@ type ContractBase = Omit<
               readonly active: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
-              };
-              readonly authProvider: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly createdAt: {
                 readonly nullable: false;
@@ -1626,16 +835,8 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly managerId: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
               readonly name: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly password: {
-                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly updatedAt: {
@@ -1646,36 +847,12 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly userType: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
               readonly verified: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
               };
             };
             readonly relations: {
-              readonly approvals: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'LeaveRequest';
-                };
-                readonly cardinality: '1:N';
-                readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['approverId'];
-                };
-              };
-              readonly manager: {
-                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
-                readonly cardinality: 'N:1';
-                readonly nullable: true;
-                readonly on: {
-                  readonly localFields: readonly ['managerId'];
-                  readonly targetFields: readonly ['id'];
-                };
-              };
               readonly organizations: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1687,65 +864,24 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['userId'];
                 };
               };
-              readonly reports: {
-                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
-                readonly cardinality: '1:N';
-                readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['managerId'];
-                };
-              };
-              readonly requests: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'LeaveRequest';
-                };
-                readonly cardinality: '1:N';
-                readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['employeeId'];
-                };
-              };
-              readonly transactions: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'LeaveTransaction';
-                };
-                readonly cardinality: '1:N';
-                readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['employeeId'];
-                };
-              };
             };
             readonly storage: {
               readonly table: 'User';
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly active: { readonly column: 'active' };
-                readonly authProvider: { readonly column: 'authProvider' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly email: { readonly column: 'email' };
                 readonly id: { readonly column: 'id' };
                 readonly image: { readonly column: 'image' };
-                readonly managerId: { readonly column: 'managerId' };
                 readonly name: { readonly column: 'name' };
-                readonly password: { readonly column: 'password' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
-                readonly userType: { readonly column: 'userType' };
                 readonly verified: { readonly column: 'verified' };
               };
             };
           };
         };
         readonly enum: {
-          readonly AuthProvider: {
-            readonly codecId: 'pg/text@1';
-            readonly members: readonly [
-              { readonly name: 'Credentials'; readonly value: 'Credentials' },
-              { readonly name: 'Google'; readonly value: 'Google' },
-            ];
-          };
           readonly LeaveRequestStatus: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
@@ -1753,6 +889,14 @@ type ContractBase = Omit<
               { readonly name: 'Approved'; readonly value: 'Approved' },
               { readonly name: 'Rejected'; readonly value: 'Rejected' },
               { readonly name: 'Cancelled'; readonly value: 'Cancelled' },
+            ];
+          };
+          readonly MemberRole: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'Admin'; readonly value: 'Admin' },
+              { readonly name: 'Manager'; readonly value: 'Manager' },
+              { readonly name: 'Employee'; readonly value: 'Employee' },
             ];
           };
           readonly TransactionKind: {
@@ -1764,36 +908,24 @@ type ContractBase = Omit<
               { readonly name: 'LeaveCredit'; readonly value: 'LeaveCredit' },
             ];
           };
-          readonly UserType: {
-            readonly codecId: 'pg/text@1';
-            readonly members: readonly [
-              { readonly name: 'Admin'; readonly value: 'Admin' },
-              { readonly name: 'Manager'; readonly value: 'Manager' },
-              { readonly name: 'Employee'; readonly value: 'Employee' },
-            ];
-          };
         };
         readonly enumMemberTypes?: {
-          readonly AuthProvider: readonly [
-            { readonly name: 'Credentials'; readonly value: 'Credentials' },
-            { readonly name: 'Google'; readonly value: 'Google' },
-          ];
           readonly LeaveRequestStatus: readonly [
             { readonly name: 'Pending'; readonly value: 'Pending' },
             { readonly name: 'Approved'; readonly value: 'Approved' },
             { readonly name: 'Rejected'; readonly value: 'Rejected' },
             { readonly name: 'Cancelled'; readonly value: 'Cancelled' },
           ];
+          readonly MemberRole: readonly [
+            { readonly name: 'Admin'; readonly value: 'Admin' },
+            { readonly name: 'Manager'; readonly value: 'Manager' },
+            { readonly name: 'Employee'; readonly value: 'Employee' },
+          ];
           readonly TransactionKind: readonly [
             { readonly name: 'Allocation'; readonly value: 'Allocation' },
             { readonly name: 'Adjustment'; readonly value: 'Adjustment' },
             { readonly name: 'LeaveDebit'; readonly value: 'LeaveDebit' },
             { readonly name: 'LeaveCredit'; readonly value: 'LeaveCredit' },
-          ];
-          readonly UserType: readonly [
-            { readonly name: 'Admin'; readonly value: 'Admin' },
-            { readonly name: 'Manager'; readonly value: 'Manager' },
-            { readonly name: 'Employee'; readonly value: 'Employee' },
           ];
         };
       };
@@ -1826,91 +958,6 @@ type ContractBase = Omit<
     readonly executionHash: ExecutionHash;
     readonly mutations: {
       readonly defaults: readonly [
-        {
-          readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly ref: {
-            readonly entry: 'Holiday';
-            readonly field: 'createdAt';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'Holiday';
-            readonly field: 'id';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly ref: {
-            readonly entry: 'LeaveRequest';
-            readonly field: 'createdAt';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'LeaveRequest';
-            readonly field: 'id';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly onUpdate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly ref: {
-            readonly entry: 'LeaveRequest';
-            readonly field: 'updatedAt';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
-          readonly ref: {
-            readonly entry: 'LeaveTransaction';
-            readonly field: 'createdAt';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'LeaveTransaction';
-            readonly field: 'id';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'LeaveType';
-            readonly field: 'id';
-            readonly namespace: 'public';
-          };
-        },
         {
           readonly onCreate: {
             readonly id: 'timestampNow';

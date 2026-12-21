@@ -1,8 +1,9 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
+import type { AuthOptions } from "next-auth";
 import { db } from "@/src/prisma/db";
 
-const handler = NextAuth({
+export const authOptions: AuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
   providers: [
     Google({
@@ -21,7 +22,6 @@ const handler = NextAuth({
           await db.orm.public.User.create({
             name: user.name as string,
             email: user.email,
-            authProvider: "Google",
             verified: true,
             image: user.image,
           });
@@ -29,9 +29,6 @@ const handler = NextAuth({
           await db.orm.public.User.where({
             email: user.email,
           })
-            .where({
-              authProvider: "Google",
-            })
             .updateFirst({
               name: user.name as string,
               image: user.image,
@@ -71,9 +68,11 @@ const handler = NextAuth({
     strategy: "jwt",
   },
   pages: {
-    signIn: "/signin",
-    signOut: "/signin",
+    signIn: "/",
+    signOut: "/",
   },
-});
+};
+
+const handler = NextAuth(authOptions);
 
 export { handler as GET, handler as POST };
