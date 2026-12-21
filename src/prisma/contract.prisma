@@ -1,26 +1,135 @@
 // use prisma-8
-
 capabilities {
   +postgres17
   +postgresDriver
 }
 
 model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+  id            String               @id @onCreate(uuid())
+  email         String               @unique
+  password      String?
+  authProvider  AuthProvider
+  name          String
+  userType      UserType             @default(Employee)
+  managerId     String?
+  active        Boolean              @default(true)
+  createdAt     DateTime             @default(now()) @onCreate(now())
+  updatedAt     temporal.UpdatedAt
+
+  manager       User?                @relation("ManagerReports", fields: [managerId], references: [id], onDelete: SetNull)
+  reports       User[]               @relation("ManagerReports")
+  requests      LeaveRequest[]       @relation("RequestEmployee")
+  approvals     LeaveRequest[]       @relation("RequestApprover")
+  transactions  LeaveTransaction[]
+  organizations OrganizationMember[]
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
+enum AuthProvider {
+  Credentials
+  Google
+}
+
+enum UserType {
+  Admin
+  Manager
+  Employee
+}
+
+enum LeaveRequestStatus {
+  Pending
+  Approved
+  Rejected
+  Cancelled
+}
+
+enum TransactionKind {
+  Allocation
+  Adjustment
+  LeaveDebit
+  LeaveCredit
+}
+
+model Organization {
+  id        String               @id @onCreate(uuid())
+  name      String
+  slug      String               @unique
+  active    Boolean              @default(true)
+  createdAt DateTime             @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
+  members   OrganizationMember[]
+}
+
+model OrganizationMember {
+  organizationId String
+  userId         String
+  createdAt      DateTime     @default(now()) @onCreate(now())
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([organizationId, userId])
+  @@index([userId])
+}
+
+model LeaveType {
+  id           String             @id @onCreate(uuid())
+  name         String             @unique
+  code         String             @unique
+  description  String?
+  paid         Boolean            @default(true)
+  active       Boolean            @default(true)
+  requests     LeaveRequest[]
+  transactions LeaveTransaction[]
+}
+
+model LeaveRequest {
+  id              String             @id @onCreate(uuid())
+  employeeId      String
+  leaveTypeId     String
+  approverId      String?
+  startDate       DateTime
+  endDate         DateTime
+  days            Float
+  reason          String
+  status          LeaveRequestStatus @default(Pending)
+  approverComment String?
+  decidedAt       DateTime?
+  googleEventId   String?
+  createdAt       DateTime           @default(now()) @onCreate(now())
+  updatedAt       temporal.UpdatedAt
+
+  employee        User               @relation("RequestEmployee", fields: [employeeId], references: [id], onDelete: Cascade)
+  approver        User?              @relation("RequestApprover", fields: [approverId], references: [id], onDelete: SetNull)
+  leaveType       LeaveType          @relation(fields: [leaveTypeId], references: [id], onDelete: Restrict)
+
+  @@index([employeeId, status])
+  @@index([approverId, status])
+}
+
+model LeaveTransaction {
+  id          String          @id @onCreate(uuid())
+  employeeId  String
+  leaveTypeId String
+  requestId   String?
+  kind        TransactionKind
+  days        Float
+  note        String?
+  createdAt   DateTime        @default(now()) @onCreate(now())
+
+  employee    User            @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  leaveType   LeaveType       @relation(fields: [leaveTypeId], references: [id], onDelete: Restrict)
+
+  @@index([employeeId, leaveTypeId, createdAt])
+  @@index([requestId])
+}
+
+model Holiday {
+  id        String   @id @onCreate(uuid())
+  name      String
+  date      DateTime
+  region    String?
+  createdAt DateTime @default(now()) @onCreate(now())
+
+  @@unique([name, date])
+  @@index([date])
 }
