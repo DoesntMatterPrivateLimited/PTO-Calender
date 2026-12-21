@@ -1,9 +1,9 @@
 import { db } from "./db.ts";
 
 const users = [
-  { email: "alice@prisma.io", username: "alice", name: "Alice" },
-  { email: "bob@prisma.io", username: "bob", name: "Bob" },
-  { email: "carol@prisma.io", username: "carol", name: "Carol" },
+  { email: "alice@prisma.io", name: "Alice", authProvider: "Credentials" as const },
+  { email: "bob@prisma.io", name: "Bob", authProvider: "Credentials" as const },
+  { email: "carol@prisma.io", name: "Carol", authProvider: "Credentials" as const },
 ];
 
 let pendingSeed: Promise<void> | undefined;

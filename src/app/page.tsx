@@ -2,15 +2,15 @@ export const dynamic = "force-dynamic";
 
 export default async function Home() {
 
-  const { listUsers } = await import("../prisma/users");
+  // const { listUsers } = await import("../prisma/users");
   const formatter = new Intl.DateTimeFormat("en", {
     dateStyle: "medium",
     timeStyle: "short",
   });
-  const users = await listUsers(10).catch((error: unknown) => {
-    console.error("Failed to query users:", error);
-    return undefined;
-  });
+  // const users = await listUsers(10).catch((error: unknown) => {
+  //   console.error("Failed to query users:", error);
+  //   return undefined;
+  // });
 
   return (
     <main className="shell">
@@ -24,7 +24,7 @@ export default async function Home() {
         </p>
       </div>
 
-      <section className="panel">
+      {/*<section className="panel">
         <div className="panelHeader">
           <h2>Seeded users</h2>
           <span>{users?.length ?? 0} total</span>
@@ -56,7 +56,7 @@ export default async function Home() {
             ))}
           </ul>
         )}
-      </section>
+      </section>*/}
 
     </main>
   );

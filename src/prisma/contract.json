@@ -850,6 +850,13 @@
                   "kind": "scalar"
                 }
               },
+              "image": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "managerId": {
                 "nullable": true,
                 "type": {
@@ -892,6 +899,13 @@
                   "entityName": "UserType",
                   "namespaceId": "public",
                   "plane": "domain"
+                }
+              },
+              "verified": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
                 }
               }
             },
@@ -1005,6 +1019,9 @@
                 "id": {
                   "column": "id"
                 },
+                "image": {
+                  "column": "image"
+                },
                 "managerId": {
                   "column": "managerId"
                 },
@@ -1019,6 +1036,9 @@
                 },
                 "userType": {
                   "column": "userType"
+                },
+                "verified": {
+                  "column": "verified"
                 }
               },
               "namespaceId": "public",
@@ -1739,6 +1759,11 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
+                "image": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "managerId": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1776,6 +1801,15 @@
                     "namespaceId": "public",
                     "plane": "storage"
                   }
+                },
+                "verified": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
                 }
               },
               "foreignKeys": [
@@ -1864,7 +1898,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "5ed805f0ca2206ceef48019948cdcfb45339334bb26f8ee7b8cd10666f324f73"
+    "storageHash": "06795d748b58aebf194d0ad9e8ecdda5e669269ab2a771e13b483ae19ebb2f43"
   },
   "execution": {
     "executionHash": "ee2b81e1708811ae250968a1e2a6890aeedd40fdb6f51c36805e145a4230d7d5",
