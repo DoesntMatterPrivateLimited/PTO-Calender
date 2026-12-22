@@ -4,6 +4,10 @@
   "target": "postgres",
   "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
+    "LeaveRequest": {
+      "model": "LeaveRequest",
+      "namespace": "public"
+    },
     "Organization": {
       "model": "Organization",
       "namespace": "public"
@@ -39,6 +43,27 @@
               {
                 "name": "Cancelled",
                 "value": "Cancelled"
+              }
+            ]
+          },
+          "LeaveType": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Vacation",
+                "value": "Vacation"
+              },
+              {
+                "name": "Sick",
+                "value": "Sick"
+              },
+              {
+                "name": "Personal",
+                "value": "Personal"
+              },
+              {
+                "name": "Unpaid",
+                "value": "Unpaid"
               }
             ]
           },
@@ -82,6 +107,215 @@
           }
         },
         "models": {
+          "LeaveRequest": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "endDate": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "isHalfDay": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "organizationId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "reason": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "reviewNote": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "reviewedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "reviewedByUserId": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "startDate": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/date-string@1",
+                  "kind": "scalar"
+                }
+              },
+              "status": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "LeaveRequestStatus",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "type": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "LeaveType",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "member": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "organizationId",
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "organizationId",
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "OrganizationMember",
+                  "namespace": "public"
+                }
+              },
+              "reviewer": {
+                "cardinality": "N:1",
+                "nullable": true,
+                "on": {
+                  "localFields": [
+                    "organizationId",
+                    "reviewedByUserId"
+                  ],
+                  "targetFields": [
+                    "organizationId",
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "OrganizationMember",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "endDate": {
+                  "column": "endDate"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "isHalfDay": {
+                  "column": "isHalfDay"
+                },
+                "organizationId": {
+                  "column": "organizationId"
+                },
+                "reason": {
+                  "column": "reason"
+                },
+                "reviewNote": {
+                  "column": "reviewNote"
+                },
+                "reviewedAt": {
+                  "column": "reviewedAt"
+                },
+                "reviewedByUserId": {
+                  "column": "reviewedByUserId"
+                },
+                "startDate": {
+                  "column": "startDate"
+                },
+                "status": {
+                  "column": "status"
+                },
+                "type": {
+                  "column": "type"
+                },
+                "updatedAt": {
+                  "column": "updatedAt"
+                },
+                "userId": {
+                  "column": "userId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "LeaveRequest"
+            }
+          },
           "Organization": {
             "fields": {
               "active": {
@@ -223,6 +457,23 @@
               }
             },
             "relations": {
+              "leaveRequests": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "organizationId",
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "organizationId",
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "LeaveRequest",
+                  "namespace": "public"
+                }
+              },
               "manager": {
                 "cardinality": "N:1",
                 "nullable": true,
@@ -271,6 +522,23 @@
                 },
                 "to": {
                   "model": "OrganizationMember",
+                  "namespace": "public"
+                }
+              },
+              "reviewedLeaveRequests": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "organizationId",
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "organizationId",
+                    "reviewedByUserId"
+                  ]
+                },
+                "to": {
+                  "model": "LeaveRequest",
                   "namespace": "public"
                 }
               },
@@ -435,6 +703,241 @@
       "public": {
         "entries": {
           "table": {
+            "LeaveRequest": {
+              "checks": [
+                {
+                  "expression": "\"status\" IN ('Pending', 'Approved', 'Rejected', 'Cancelled')",
+                  "name": "LeaveRequest_status_check_769b3142",
+                  "prefix": "LeaveRequest_status_check"
+                },
+                {
+                  "expression": "\"type\" IN ('Vacation', 'Sick', 'Personal', 'Unpaid')",
+                  "name": "LeaveRequest_type_check_e2d26780",
+                  "prefix": "LeaveRequest_type_check"
+                },
+                {
+                  "expression": "\"endDate\" >= \"startDate\"",
+                  "name": "leave_request_date_range_cd17f3f0",
+                  "prefix": "leave_request_date_range"
+                },
+                {
+                  "expression": "NOT \"isHalfDay\" OR \"startDate\" = \"endDate\"",
+                  "name": "leave_request_half_day_single_0ff30f68",
+                  "prefix": "leave_request_half_day_single"
+                }
+              ],
+              "columns": {
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "endDate": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "isHalfDay": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "organizationId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "reason": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "reviewNote": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "reviewedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "reviewedByUserId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "startDate": {
+                  "codecId": "pg/date-string@1",
+                  "dataType": "pg/date",
+                  "nullable": false
+                },
+                "status": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "Pending"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "LeaveRequestStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "type": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "Vacation"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "LeaveType",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "updatedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "userId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "LeaveRequest_organizationId_reviewedByUserId_idx_9a4b35d9"
+                  },
+                  "onDelete": "restrict",
+                  "source": {
+                    "columns": [
+                      "organizationId",
+                      "reviewedByUserId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "LeaveRequest"
+                  },
+                  "target": {
+                    "columns": [
+                      "organizationId",
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "OrganizationMember"
+                  }
+                },
+                {
+                  "index": {
+                    "name": "LeaveRequest_organizationId_userId_idx_28366c8d"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "organizationId",
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "LeaveRequest"
+                  },
+                  "target": {
+                    "columns": [
+                      "organizationId",
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "OrganizationMember"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "organizationId",
+                    "reviewedByUserId"
+                  ],
+                  "name": "LeaveRequest_organizationId_reviewedByUserId_idx_9a4b35d9",
+                  "prefix": "LeaveRequest_organizationId_reviewedByUserId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "organizationId",
+                    "startDate",
+                    "endDate"
+                  ],
+                  "name": "LeaveRequest_organizationId_startDate_endDate_idx_b7b01d99",
+                  "prefix": "LeaveRequest_organizationId_startDate_endDate_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "organizationId",
+                    "status",
+                    "startDate"
+                  ],
+                  "name": "LeaveRequest_organizationId_status_startDate_idx_d5bd010a",
+                  "prefix": "LeaveRequest_organizationId_status_startDate_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "organizationId",
+                    "userId"
+                  ],
+                  "name": "LeaveRequest_organizationId_userId_idx_28366c8d",
+                  "prefix": "LeaveRequest_organizationId_userId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "organizationId",
+                    "userId",
+                    "startDate"
+                  ],
+                  "name": "LeaveRequest_organizationId_userId_startDate_idx_6ede1c1e",
+                  "prefix": "LeaveRequest_organizationId_userId_startDate_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "Organization": {
               "columns": {
                 "active": {
@@ -735,6 +1238,15 @@
                 "Cancelled"
               ]
             },
+            "LeaveType": {
+              "kind": "valueSet",
+              "values": [
+                "Vacation",
+                "Sick",
+                "Personal",
+                "Unpaid"
+              ]
+            },
             "MemberRole": {
               "kind": "valueSet",
               "values": [
@@ -758,12 +1270,58 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "4a3830b5250b6fd2f268ca5383b64a8ff0c8e1514b2bf05c403139c2ffa7b84f"
+    "storageHash": "7421c99121aec08492c30f75d44aecd4d997334436e277e72cf8249fecf48407"
   },
   "execution": {
-    "executionHash": "6cce3513cdfc56db6518c6f8849c513c876523b1e0cc565b67e050848d785818",
+    "executionHash": "5898cf26be789b9ec428dbfea7432132ea710c45d9055efd47768356afa06aab",
     "mutations": {
       "defaults": [
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "LeaveRequest",
+            "field": "createdAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv4",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "LeaveRequest",
+            "field": "id",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "LeaveRequest",
+            "field": "updatedAt",
+            "namespace": "public"
+          }
+        },
         {
           "onCreate": {
             "id": "timestampNow",

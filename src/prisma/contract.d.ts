@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'4a3830b5250b6fd2f268ca5383b64a8ff0c8e1514b2bf05c403139c2ffa7b84f'>;
+  StorageHashBase<'7421c99121aec08492c30f75d44aecd4d997334436e277e72cf8249fecf48407'>;
 export type ExecutionHash =
-  ExecutionHashBase<'6cce3513cdfc56db6518c6f8849c513c876523b1e0cc565b67e050848d785818'>;
+  ExecutionHashBase<'5898cf26be789b9ec428dbfea7432132ea710c45d9055efd47768356afa06aab'>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
 
@@ -293,6 +293,16 @@ type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 type FieldTypeOverrides = {
   readonly public: {
     readonly models: {
+      readonly LeaveRequest: {
+        readonly status: {
+          readonly output: 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
+          readonly input: 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
+        };
+        readonly type: {
+          readonly output: 'Vacation' | 'Sick' | 'Personal' | 'Unpaid';
+          readonly input: 'Vacation' | 'Sick' | 'Personal' | 'Unpaid';
+        };
+      };
       readonly OrganizationMember: {
         readonly role: {
           readonly output: 'Admin' | 'Manager' | 'Employee';
@@ -320,6 +330,16 @@ export type FieldInputTypes = FieldTypesFromDomain<
 >;
 type ColumnTypeOverrides = {
   readonly public: {
+    readonly LeaveRequest: {
+      readonly status: {
+        readonly output: 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
+        readonly input: 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
+      };
+      readonly type: {
+        readonly output: 'Vacation' | 'Sick' | 'Personal' | 'Unpaid';
+        readonly input: 'Vacation' | 'Sick' | 'Personal' | 'Unpaid';
+      };
+    };
     readonly OrganizationMember: {
       readonly role: {
         readonly output: 'Admin' | 'Manager' | 'Employee';
@@ -344,6 +364,25 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type public_LeaveRequest = {
+    createdAt: FieldOutputTypes['public']['LeaveRequest']['createdAt'];
+    endDate: FieldOutputTypes['public']['LeaveRequest']['endDate'];
+    id: FieldOutputTypes['public']['LeaveRequest']['id'];
+    isHalfDay: FieldOutputTypes['public']['LeaveRequest']['isHalfDay'];
+    organizationId: FieldOutputTypes['public']['LeaveRequest']['organizationId'];
+    reason: FieldOutputTypes['public']['LeaveRequest']['reason'];
+    reviewNote: FieldOutputTypes['public']['LeaveRequest']['reviewNote'];
+    reviewedAt: FieldOutputTypes['public']['LeaveRequest']['reviewedAt'];
+    reviewedByUserId: FieldOutputTypes['public']['LeaveRequest']['reviewedByUserId'];
+    startDate: FieldOutputTypes['public']['LeaveRequest']['startDate'];
+    status: FieldOutputTypes['public']['LeaveRequest']['status'];
+    type: FieldOutputTypes['public']['LeaveRequest']['type'];
+    updatedAt: FieldOutputTypes['public']['LeaveRequest']['updatedAt'];
+    userId: FieldOutputTypes['public']['LeaveRequest']['userId'];
+    member: public_OrganizationMember;
+    reviewer: public_OrganizationMember | null;
+    readonly [RelationKeys]?: 'member' | 'reviewer';
+  };
   export type public_Organization = {
     active: FieldOutputTypes['public']['Organization']['active'];
     createdAt: FieldOutputTypes['public']['Organization']['createdAt'];
@@ -360,11 +399,14 @@ export namespace Models {
     organizationId: FieldOutputTypes['public']['OrganizationMember']['organizationId'];
     role: FieldOutputTypes['public']['OrganizationMember']['role'];
     userId: FieldOutputTypes['public']['OrganizationMember']['userId'];
+    leaveRequests: public_LeaveRequest[];
     manager: public_OrganizationMember | null;
     organization: public_Organization;
     reports: public_OrganizationMember[];
+    reviewedLeaveRequests: public_LeaveRequest[];
     user: public_User;
-    readonly [RelationKeys]?: 'manager' | 'organization' | 'reports' | 'user';
+    readonly [RelationKeys]?:
+      'leaveRequests' | 'manager' | 'organization' | 'reports' | 'reviewedLeaveRequests' | 'user';
   };
   export type public_User = {
     active: FieldOutputTypes['public']['User']['active'];
@@ -382,6 +424,7 @@ export namespace Models {
 
 export declare const models: {
   public: {
+    LeaveRequest: Models.public_LeaveRequest;
     Organization: Models.public_Organization;
     OrganizationMember: Models.public_OrganizationMember;
     User: Models.public_User;
@@ -406,6 +449,170 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
+            readonly LeaveRequest: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly endDate: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly isHalfDay: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly organizationId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly reason: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly reviewNote: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly reviewedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly reviewedByUserId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly startDate: {
+                  readonly dataType: 'pg/date';
+                  readonly codecId: 'pg/date-string@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'Pending'>;
+                  };
+                  readonly many: false;
+                };
+                readonly type: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'Vacation'>;
+                  };
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'LeaveRequest_organizationId_reviewedByUserId_idx_9a4b35d9';
+                  readonly prefix: 'LeaveRequest_organizationId_reviewedByUserId_idx';
+                  readonly columns: readonly ['organizationId', 'reviewedByUserId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'LeaveRequest_organizationId_startDate_endDate_idx_b7b01d99';
+                  readonly prefix: 'LeaveRequest_organizationId_startDate_endDate_idx';
+                  readonly columns: readonly ['organizationId', 'startDate', 'endDate'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'LeaveRequest_organizationId_status_startDate_idx_d5bd010a';
+                  readonly prefix: 'LeaveRequest_organizationId_status_startDate_idx';
+                  readonly columns: readonly ['organizationId', 'status', 'startDate'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'LeaveRequest_organizationId_userId_idx_28366c8d';
+                  readonly prefix: 'LeaveRequest_organizationId_userId_idx';
+                  readonly columns: readonly ['organizationId', 'userId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'LeaveRequest_organizationId_userId_startDate_idx_6ede1c1e';
+                  readonly prefix: 'LeaveRequest_organizationId_userId_startDate_idx';
+                  readonly columns: readonly ['organizationId', 'userId', 'startDate'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'LeaveRequest';
+                    readonly columns: readonly ['organizationId', 'reviewedByUserId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'OrganizationMember';
+                    readonly columns: readonly ['organizationId', 'userId'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'LeaveRequest';
+                    readonly columns: readonly ['organizationId', 'userId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'OrganizationMember';
+                    readonly columns: readonly ['organizationId', 'userId'];
+                  };
+                },
+              ];
+            };
             readonly Organization: {
               columns: {
                 readonly active: {
@@ -630,6 +837,10 @@ type ContractBase = Omit<
               readonly kind: 'valueSet';
               readonly values: readonly ['Pending', 'Approved', 'Rejected', 'Cancelled'];
             };
+            readonly LeaveType: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['Vacation', 'Sick', 'Personal', 'Unpaid'];
+            };
             readonly MemberRole: {
               readonly kind: 'valueSet';
               readonly values: readonly ['Admin', 'Manager', 'Employee'];
@@ -649,6 +860,10 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly LeaveRequest: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'LeaveRequest';
+    };
     readonly Organization: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'Organization';
@@ -663,6 +878,124 @@ type ContractBase = Omit<
     readonly namespaces: {
       readonly public: {
         readonly models: {
+          readonly LeaveRequest: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly endDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly isHalfDay: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly organizationId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly reason: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly reviewNote: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly reviewedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly reviewedByUserId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly startDate: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/date-string@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly type: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly member: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'OrganizationMember';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['organizationId', 'userId'];
+                  readonly targetFields: readonly ['organizationId', 'userId'];
+                };
+              };
+              readonly reviewer: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'OrganizationMember';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['organizationId', 'reviewedByUserId'];
+                  readonly targetFields: readonly ['organizationId', 'userId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'LeaveRequest';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly endDate: { readonly column: 'endDate' };
+                readonly id: { readonly column: 'id' };
+                readonly isHalfDay: { readonly column: 'isHalfDay' };
+                readonly organizationId: { readonly column: 'organizationId' };
+                readonly reason: { readonly column: 'reason' };
+                readonly reviewNote: { readonly column: 'reviewNote' };
+                readonly reviewedAt: { readonly column: 'reviewedAt' };
+                readonly reviewedByUserId: { readonly column: 'reviewedByUserId' };
+                readonly startDate: { readonly column: 'startDate' };
+                readonly status: { readonly column: 'status' };
+                readonly type: { readonly column: 'type' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly userId: { readonly column: 'userId' };
+              };
+            };
+          };
           readonly Organization: {
             readonly fields: {
               readonly active: {
@@ -752,6 +1085,17 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly leaveRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'LeaveRequest';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['organizationId', 'userId'];
+                  readonly targetFields: readonly ['organizationId', 'userId'];
+                };
+              };
               readonly manager: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -785,6 +1129,17 @@ type ContractBase = Omit<
                 readonly on: {
                   readonly localFields: readonly ['organizationId', 'userId'];
                   readonly targetFields: readonly ['organizationId', 'managerUserId'];
+                };
+              };
+              readonly reviewedLeaveRequests: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'LeaveRequest';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['organizationId', 'userId'];
+                  readonly targetFields: readonly ['organizationId', 'reviewedByUserId'];
                 };
               };
               readonly user: {
@@ -891,6 +1246,15 @@ type ContractBase = Omit<
               { readonly name: 'Cancelled'; readonly value: 'Cancelled' },
             ];
           };
+          readonly LeaveType: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'Vacation'; readonly value: 'Vacation' },
+              { readonly name: 'Sick'; readonly value: 'Sick' },
+              { readonly name: 'Personal'; readonly value: 'Personal' },
+              { readonly name: 'Unpaid'; readonly value: 'Unpaid' },
+            ];
+          };
           readonly MemberRole: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
@@ -915,6 +1279,12 @@ type ContractBase = Omit<
             { readonly name: 'Approved'; readonly value: 'Approved' },
             { readonly name: 'Rejected'; readonly value: 'Rejected' },
             { readonly name: 'Cancelled'; readonly value: 'Cancelled' },
+          ];
+          readonly LeaveType: readonly [
+            { readonly name: 'Vacation'; readonly value: 'Vacation' },
+            { readonly name: 'Sick'; readonly value: 'Sick' },
+            { readonly name: 'Personal'; readonly value: 'Personal' },
+            { readonly name: 'Unpaid'; readonly value: 'Unpaid' },
           ];
           readonly MemberRole: readonly [
             { readonly name: 'Admin'; readonly value: 'Admin' },
@@ -958,6 +1328,43 @@ type ContractBase = Omit<
     readonly executionHash: ExecutionHash;
     readonly mutations: {
       readonly defaults: readonly [
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'LeaveRequest';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'LeaveRequest';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'LeaveRequest';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
         {
           readonly onCreate: {
             readonly id: 'timestampNow';

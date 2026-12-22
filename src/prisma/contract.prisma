@@ -30,6 +30,13 @@ enum LeaveRequestStatus {
   Cancelled
 }
 
+enum LeaveType {
+  Vacation
+  Sick
+  Personal
+  Unpaid
+}
+
 enum TransactionKind {
   Allocation
   Adjustment
@@ -54,11 +61,40 @@ model OrganizationMember {
   managerUserId  String?
   createdAt      DateTime     @default(now()) @onCreate(now())
 
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  manager        OrganizationMember? @relation("MemberManager", fields: [organizationId, managerUserId], references: [organizationId, userId], onDelete: Restrict)
-  reports        OrganizationMember[] @relation("MemberManager")
+  organization          Organization         @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user                  User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  manager               OrganizationMember?  @relation("MemberManager", fields: [organizationId, managerUserId], references: [organizationId, userId], onDelete: Restrict)
+  reports               OrganizationMember[] @relation("MemberManager")
+  leaveRequests         LeaveRequest[]       @relation("MemberLeaveRequests")
+  reviewedLeaveRequests LeaveRequest[]       @relation("ReviewedLeaveRequests")
 
   @@id([organizationId, userId])
   @@index([userId])
+}
+
+model LeaveRequest {
+  id               String             @id @onCreate(uuid())
+  organizationId   String
+  userId           String
+  type             LeaveType          @default(Vacation)
+  startDate        Date
+  endDate          Date
+  isHalfDay        Boolean            @default(false)
+  reason           String?
+  status           LeaveRequestStatus @default(Pending)
+  reviewedByUserId String?
+  reviewedAt       DateTime?
+  reviewNote       String?
+  createdAt        DateTime           @default(now()) @onCreate(now())
+  updatedAt        temporal.UpdatedAt
+
+  member           OrganizationMember  @relation("MemberLeaveRequests", fields: [organizationId, userId], references: [organizationId, userId], onDelete: Cascade)
+  reviewer         OrganizationMember? @relation("ReviewedLeaveRequests", fields: [organizationId, reviewedByUserId], references: [organizationId, userId], onDelete: Restrict)
+
+  @@check(expression: sql`"endDate" >= "startDate"`, name: "leave_request_date_range")
+  @@check(expression: sql`NOT "isHalfDay" OR "startDate" = "endDate"`, name: "leave_request_half_day_single")
+  @@index([organizationId, startDate, endDate])
+  @@index([organizationId, status, startDate])
+  @@index([organizationId, userId, startDate])
+  @@index([organizationId, reviewedByUserId])
 }
