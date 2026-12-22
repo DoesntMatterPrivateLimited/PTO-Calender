@@ -3,7 +3,7 @@
 import { signIn } from "next-auth/react";
 
 function SignInButton({ className = "button button-dark" }: { className?: string }) {
-  return <button className={className} onClick={() => signIn("google", { callbackUrl: "/" })}>Sign in with Google <span aria-hidden="true">↗</span></button>;
+  return <button className={className} onClick={() => signIn("google", { callbackUrl: "/dashboard" })}>Sign in with Google <span aria-hidden="true">↗</span></button>;
 }
 
 export default function Home() {
